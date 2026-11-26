@@ -1,12 +1,20 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Ornament } from '../components/ui';
 import '../styles/login.css';
 
 const Login = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [show, setShow] = useState(false);
+  const [shake, setShake] = useState(0);
   const navigate = useNavigate();
+
+  const fail = (msg) => {
+    setError(msg);
+    setShake((n) => n + 1);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,13 +31,13 @@ const Login = () => {
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
-        setError('קוד שגוי. נסה שוב.');
+        fail('קוד שגוי. נסו שוב.');
         return;
       }
 
       navigate('/home');
     } catch {
-      setError('שגיאה בהתחברות. נסה שוב.');
+      fail('שגיאה בהתחברות. נסו שוב.');
     } finally {
       setLoading(false);
     }
@@ -37,38 +45,73 @@ const Login = () => {
 
   return (
     <div className="login-page">
-      <div className="container login-container">
-        <div className="login-box">
-            <div className="crown-logo mb-4">
-                <i className="fas fa-crown fa-3x"></i>
-            </div>
-            <h2 className="text-center mb-4">ברוכים הבאים למשפחת הבלין</h2>
-            <p className="text-center text-muted mb-4">רמז: קוד הכניסה בבית של סבא וסבתא</p>
-            <form onSubmit={handleSubmit}>
-                <div className="form-group">
-                    <input 
-                      type="password" 
-                      className="form-control" 
-                      id="password" 
-                      placeholder="הקישו קוד כניסה" 
-                      required 
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      disabled={loading}
-                    />
-                </div>
-                <div className="text-center">
-                    <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
-                      {loading ? 'בודק...' : 'כניסה'}
-                    </button>
-                </div>
-            </form>
-            {error && <div id="error-message" className="alert alert-danger mt-3" style={{display: 'block'}}>{error}</div>}
-        </div>
-      </div>
+      <div className="login-glow" aria-hidden="true" />
+      <svg className="login-star" viewBox="0 0 200 200" aria-hidden="true">
+        <g fill="none" stroke="currentColor" strokeWidth="0.3">
+          <rect x="40" y="40" width="120" height="120" />
+          <rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)" />
+          <circle cx="100" cy="100" r="85" />
+          <circle cx="100" cy="100" r="98" strokeDasharray="1 3" />
+        </g>
+      </svg>
+
+      <main className="login-box" key={shake} data-shake={shake > 0 || undefined}>
+        <span className="login-crown"><i className="fas fa-crown" aria-hidden="true"></i></span>
+
+        <span className="eyebrow">ברוכים הבאים</span>
+        <h1>
+          משפחת <span className="text-gold">הבלין</span>
+        </h1>
+        <Ornament />
+        <p className="login-hint">
+          <i className="fas fa-key" aria-hidden="true"></i>
+          רמז: קוד הכניסה נמצא בבית של סבא וסבתא
+        </p>
+
+        <form onSubmit={handleSubmit} className="login-form">
+          <label htmlFor="password" className="sr-only">קוד כניסה</label>
+          <div className="pw-field">
+            <input
+              type={show ? 'text' : 'password'}
+              className="input"
+              id="password"
+              placeholder="הקישו קוד כניסה"
+              autoComplete="current-password"
+              autoFocus
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={loading}
+              aria-invalid={!!error}
+              aria-describedby={error ? 'login-error' : undefined}
+            />
+            <button
+              type="button"
+              className="pw-toggle"
+              onClick={() => setShow((s) => !s)}
+              aria-label={show ? 'הסתרת הקוד' : 'הצגת הקוד'}
+            >
+              <i className={`fas ${show ? 'fa-eye-slash' : 'fa-eye'}`} aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <button type="submit" className="btn btn-primary login-submit" disabled={loading || !password}>
+            {loading ? (
+              <><i className="fas fa-spinner fa-spin" aria-hidden="true"></i> בודק…</>
+            ) : (
+              <>כניסה לממלכה <i className="fas fa-arrow-left" aria-hidden="true"></i></>
+            )}
+          </button>
+
+          <p id="login-error" className={`login-error ${error ? 'show' : ''}`} role="alert">
+            {error && <><i className="fas fa-circle-exclamation" aria-hidden="true"></i> {error}</>}
+          </p>
+        </form>
+      </main>
+
+      <p className="login-foot">מורשת של תורה, חסידות ומסירות</p>
     </div>
   );
 };
 
 export default Login;
-

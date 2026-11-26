@@ -121,11 +121,15 @@ export const specialEvents = [
     icon: 'fa-home',
     title: 'חנוכת הבית למקווה',
     date: 'י״א ניסן ה׳תשע״ב',
+    month: 'ניסן',
+    day: 11,
   },
   {
     icon: 'fa-users',
     title: 'כנס משפחתי',
     date: 'ט״ו אב',
+    month: 'אב',
+    day: 15,
   },
 ];
 
@@ -134,11 +138,15 @@ export const anniversaries = [
     icon: 'fa-heart',
     couple: 'סבא וסבתא',
     date: 'כ׳ אלול ה׳תשל״ב',
+    month: 'אלול',
+    day: 20,
   },
   {
     icon: 'fa-ring',
     couple: 'יענקלה ויונית',
     date: 'ר״ח כסלו ה׳תשנ״ג',
+    month: 'כסלו',
+    day: 1,
   },
   // more anniversaries can be added here in the future
 ];

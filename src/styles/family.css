@@ -302,3 +302,14 @@
   color: var(--muted);
   font-style: italic;
 }
+
+.chip-link {
+  border-color: var(--line-strong);
+  color: var(--gold-bright);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.chip-link:hover {
+  background: rgba(214, 178, 102, 0.1);
+  border-color: var(--gold);
+}

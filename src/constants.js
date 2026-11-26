@@ -2,6 +2,7 @@ export const NAV_ITEMS = [
   { to: '/home', label: 'דף הבית' },
   { to: '/about', label: 'היסטוריה' },
   { to: '/family', label: 'משפחה' },
+  { to: '/map', label: 'מפה' },
   { to: '/gallery', label: 'גלריה' },
   { to: '/calendar', label: 'לוח שנה' },
   { to: '/trivia', label: 'טריוויה' },

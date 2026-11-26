@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PageHeader, Highlight } from '../components/ui';
 import { grandparents, families } from '../data/familyData';
 import { gematria } from '../utils/hebrewDate';
@@ -97,6 +98,7 @@ const Family = () => {
           <div className="family-stats">
             <span className="chip"><i className="fas fa-house" aria-hidden="true"></i> {families.length} משפחות</span>
             <span className="chip"><i className="fas fa-code-branch" aria-hidden="true"></i> {grandCount} משפחות נכדים</span>
+            <Link to="/map" className="chip chip-link"><i className="fas fa-map-location-dot" aria-hidden="true"></i> איפה כולם גרים? למפה</Link>
           </div>
         </div>
       </PageHeader>

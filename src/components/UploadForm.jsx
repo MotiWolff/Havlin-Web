@@ -38,7 +38,7 @@ const UploadForm = ({ defaultCategory = 'family-events' }) => {
         body: JSON.stringify({ type, url: formattedUrl, title, description, category }),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.details || 'Failed to upload');
+      if (!response.ok) throw new Error(data.details || data.error || 'Failed to upload');
 
       toast('הפריט נוסף בהצלחה! הוא יופיע בגלריה לאחר הבנייה הבאה של האתר.');
       form.reset();

@@ -30,8 +30,14 @@ const Login = () => {
       });
 
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) {
+      if (res.status === 401) {
         fail('קוד שגוי. נסו שוב.');
+        return;
+      }
+      if (!res.ok || !data.ok) {
+        // Server misconfigured / functions not running — not the user's fault.
+        if (data.error) console.error('Login server error:', data.error);
+        fail('תקלה בשרת. נסו שוב בעוד רגע.');
         return;
       }
 
@@ -69,6 +75,8 @@ const Login = () => {
         </p>
 
         <form onSubmit={handleSubmit} className="login-form">
+          {/* Hidden username so password managers & Chrome's a11y check are happy */}
+          <input type="text" name="username" autoComplete="username" value="havlin-family" readOnly hidden />
           <label htmlFor="password" className="sr-only">קוד כניסה</label>
           <div className="pw-field">
             <input

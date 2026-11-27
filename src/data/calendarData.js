@@ -148,6 +148,24 @@ export const anniversaries = [
     month: 'כסלו',
     day: 1,
   },
+  // `since` = Hebrew year of the wedding: shown as "חתונה" that year,
+  // and as an anniversary every year after.
+  {
+    icon: 'fa-ring',
+    couple: 'ריקי ויחזקאל',
+    date: 'ד׳ טבת ה׳תשפ״ז',
+    month: 'טבת',
+    day: 4,
+    since: 5787,
+  },
+  {
+    icon: 'fa-ring',
+    couple: 'עלקי ואריק',
+    date: 'ו׳ שבט ה׳תשפ״ז',
+    month: 'שבט',
+    day: 6,
+    since: 5787,
+  },
   // more anniversaries can be added here in the future
 ];
 

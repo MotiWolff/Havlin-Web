@@ -74,7 +74,10 @@ export function getUpcoming(days = 45, from = new Date()) {
       if (matchesDay(b.day)) out.push({ type: 'birthday', name: b.name, hebrew: { ...h, day: b.day }, date, inDays: i });
     });
     anniversaries.forEach((a) => {
-      if (a.month === h.month && matchesDay(a.day)) out.push({ type: 'anniversary', name: a.couple, hebrew: { ...h, day: a.day }, date, inDays: i });
+      if (a.month !== h.month || !matchesDay(a.day)) return;
+      if (a.since && h.year < a.since) return; // wedding hasn't happened yet that year
+      const type = a.since && h.year === a.since ? 'wedding' : 'anniversary';
+      out.push({ type, name: a.couple, hebrew: { ...h, day: a.day }, date, inDays: i });
     });
     specialEvents.forEach((e) => {
       if (e.month === h.month && matchesDay(e.day)) out.push({ type: 'event', name: e.title, hebrew: { ...h, day: e.day }, date, inDays: i });

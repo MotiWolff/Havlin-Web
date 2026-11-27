@@ -88,3 +88,6 @@ deployment_keys.tar
 release-artifacts-*
 # Local Netlify folder
 .netlify
+
+# Private family data (encrypted copy is committed instead)
+private/

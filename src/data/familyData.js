@@ -16,7 +16,9 @@ export const families = [
         childrenNames: 'קעני, רחלי, שיינא, דבורה לאה, רבקה, מענדי',
       },
       { parents: 'מוישי ומושקא', childrenNames: 'מענדלה וחני' },
-      { parents: 'לוי ופראדי', childrenNames: '' },
+      { parents: 'לוי ופראדי', childrenNames: 'מוסי' },
+      { parents: 'חני ושמוליק אלטהויז', childrenNames: '' },
+      { parents: 'ריקי ויחזקאל הורביץ', childrenNames: '', upcoming: 'חתונה בד׳ טבת' },
     ],
   },
   {
@@ -41,6 +43,8 @@ export const families = [
         childrenNames: 'שמואל, לאה, ישראל אריה ליב',
       },
       { parents: 'דוד וחסי', childrenNames: '' },
+      { parents: 'מענדי ורישא', childrenNames: '' },
+      { parents: 'עלקי ואריק דערען', childrenNames: '', upcoming: 'חתונה בו׳ שבט' },
     ],
   },
   {
@@ -49,9 +53,10 @@ export const families = [
     parents: 'שימען ונחמי',
     children: 'שמוליק, שרי',
     subFamilies: [
-      { parents: 'מענדי ומוסי', childrenNames: 'לוי ושמוליק' },
-      { parents: 'מוישי ודיני', childrenNames: '' },
+      { parents: 'מענדי ומוסי', childrenNames: 'לוי, שמוליק וחני' },
+      { parents: 'מוישי ודיני', childrenNames: 'מולי' },
       { parents: 'מושקי ושניאור קעניג', childrenNames: '' },
+      { parents: 'שמוליק ומושקי', childrenNames: '' },
     ],
   },
   {

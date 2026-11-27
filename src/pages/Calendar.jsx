@@ -4,8 +4,8 @@ import { birthdays, specialEvents, anniversaries } from '../data/calendarData';
 import { HEBREW_MONTHS, toHebrew, formatHebrew, gematria, getUpcoming, relativeDays } from '../utils/hebrewDate';
 import '../styles/calendar.css';
 
-const TYPE_ICON = { birthday: 'fa-cake-candles', anniversary: 'fa-ring', event: 'fa-star' };
-const TYPE_LABEL = { birthday: 'יום הולדת', anniversary: 'יום נישואין', event: 'אירוע משפחתי' };
+const TYPE_ICON = { birthday: 'fa-cake-candles', anniversary: 'fa-ring', wedding: 'fa-champagne-glasses', event: 'fa-star' };
+const TYPE_LABEL = { birthday: 'יום הולדת', anniversary: 'יום נישואין', wedding: 'חתונה! מזל טוב', event: 'אירוע משפחתי' };
 
 const splitName = (full) => {
   const [name, ...rest] = full.split(',');

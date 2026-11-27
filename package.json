@@ -10,7 +10,8 @@
     "dev": "concurrently -k -n VITE,FNS -c cyan,magenta \"vite\" \"npx --yes netlify-cli@latest functions:serve --port 9999 --functions netlify/functions\"",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "encrypt-locations": "node scripts/encrypt-locations.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.1.0",

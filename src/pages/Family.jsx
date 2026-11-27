@@ -58,6 +58,9 @@ const FamilyCard = ({ fam, index, query, forceOpen }) => {
               {subs.map((s) => (
                 <div key={s.parents} className="sub-fam">
                   <h4><Highlight text={s.parents} query={query} /></h4>
+                  {s.upcoming && (
+                    <span className="sub-upcoming"><i className="fas fa-ring" aria-hidden="true"></i> {s.upcoming}</span>
+                  )}
                   {s.childrenNames && <p><Highlight text={s.childrenNames} query={query} /></p>}
                 </div>
               ))}

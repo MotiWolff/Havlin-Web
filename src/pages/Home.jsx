@@ -10,6 +10,7 @@ import '../styles/homepage.css';
 const TYPE_META = {
   birthday: { icon: 'fa-cake-candles', label: 'יום הולדת' },
   anniversary: { icon: 'fa-ring', label: 'יום נישואין' },
+  wedding: { icon: 'fa-champagne-glasses', label: 'חתונה! מזל טוב' },
   event: { icon: 'fa-star', label: 'אירוע משפחתי' },
 };
 

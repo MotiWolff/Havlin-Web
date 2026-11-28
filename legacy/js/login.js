@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const loginForm = document.getElementById('loginForm');
     if (loginForm) {
         const errorMessage = document.getElementById('error-message');
-        const correctPassword = 'c5012';
+        const correctPassword = ''; // removed: the site now checks the code server-side (netlify/functions/verify-login.cjs)
 
         loginForm.addEventListener('submit', function(e) {
             e.preventDefault();
